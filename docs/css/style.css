@@ -1,0 +1,299 @@
+/*============== Config ==============*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+}
+
+:root{
+    --bg-color: #f7f7f7;
+    --second-bg-color: #eaeaea;
+    --text-color: #3f3844;
+    --main-color: #ff5733;
+    --other-color: #5d6c83;
+}
+
+html{
+    font-size: 62.5%; /*1rem -> 10px*/
+    overflow-x: hidden; /*Ocultar el desbordamiento en el eje x (horizontal)*/
+}
+
+body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1.6rem;
+    font-family: "AR One Sans", sans-serif;
+}
+
+section{
+    min-width: 100vh; /*El tamaño minimo del ancho de la pantalla*/
+    padding: 10rem 10% 2rem; /*10rem(100px) arriba, 10% a los costados y 2rem(20px) abajo*/ 
+}
+
+/*============== Utils ==============*/
+.heading{ /* Utilidades los encabezados*/
+    font-size: 4.5rem; 
+    text-align: center;
+}
+.heading_description{
+    font-size: 1.8rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+span{
+    color: var(--main-color);
+}
+
+/*============== HEADER ==============*/
+.header{
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2em 10%;
+    background-color: var(--bg-color);
+    box-shadow: 0 1px .3rem var(--text-color);
+}
+
+.logo{
+    font-size: 2.5rem;
+    color: var(--main-color);
+    font-weight: 700;
+    transition-duration: 0.5s;
+}
+.logo:hover{
+    transform: scale(1.05);
+}
+
+.navbar{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar a{
+    color: var(--text-color);
+    font-weight: 600;
+    transition: .3s ease;
+    border-bottom: .2rem solid transparent;
+    text-transform: uppercase;
+}
+.navbar a:hover,
+.navbar a.active{
+    border-bottom-color: var(--main-color);
+    color: var(--main-color);
+}
+
+/*============== HOME SECTION ==============*/
+.home{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-image: url(../images/home-img.png); /*Colocar una img de fondo*/
+    background-repeat: no-repeat; /*para que no se repita la img*/
+    background-size: cover; /*para que la img cubra el 100% del contenedor*/
+}
+
+.home_content{
+    width: 50%;
+    margin: 5rem;
+    padding: 6rem 2rem;
+    background-color: rgb(247, 247, 247, 0.9);
+    border: .2rem solid var(--main-color);
+    border-radius: 2rem;
+}
+
+.home_content h1{
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.home_content h3{
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.home_content p{
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+/*====Social Media ====*/
+.social_media a{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4.2rem;
+    height: 4.2rem;
+    border: .2rem solid var(--main-color);
+    border-radius: 50%;
+    font-size: 2rem;
+    color: var(--main-color);
+    margin: 2rem 1.5rem;
+    transition: .3s ease;
+}
+
+.home_content a:hover{
+    transform: scale(1.2) translateY(-1rem);
+    background-color: var(--main-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 0.2rem var(--main-color);
+}
+
+/*==== Button ====*/
+.btn_resume,
+.btn_gmail{
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    margin: 2rem 1rem 0;
+    background-color: var(--main-color);
+    border-radius: 4rem;
+    font-size: 1.5rem;
+    color: var(--bg-color);
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.btn_gmail,
+.btn_resume{
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--text-color)
+}
+.btn_resume:hover,
+.btn_gmail:hover{
+    box-shadow: 0 0 1.6rem rgb(6, 6, 243);
+    transform: scale(0.1);
+}
+.btn_gmail i,
+.btn_resume i{
+    font-size: 1.5rem;
+    padding-right: .5rem;
+}
+.btn_gmail p,
+.btn_resume p{
+    margin: 0;
+    border-left: 1.5px solid var(--bg-color);
+    padding-left: .5rem;
+}
+
+/*============== ABOUT SECTION ==============*/
+.about{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: var(--second-bg-color);
+}
+.about .heading{
+    text-align: start;
+}
+.about_content{
+    padding: 0 4rem;
+}
+.about_content h2{
+    line-height: 1.2;
+}
+.about_content h3{
+    font-size: 3rem;
+}
+.about_content p{
+    margin: 2rem 0 3rem;
+}
+/*===== Skills =====*/
+.skils h3{
+    display: inline-flex;
+    border-bottom: 2px solid var(--main-color);
+    margin-bottom: 2rem;
+}
+.content_skills{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    text-align: center;
+}
+.item_skill span,
+.item_skill i{
+    display: block;
+    color: var(--text-color);
+    font-weight: 600;
+}
+.item_skill{
+    padding: 1rem;
+}
+.item_skill i{
+    font-size: 5rem;
+}
+.about_img img{
+    width: 30vw;
+    border: .2rem solid var(--main-color);
+    border-radius: 50%;
+    box-shadow: 0 0 2.5rem var(--main-color);
+    cursor: pointer;
+    transition: .4s ease;
+    /*Aqui se llama la animacion se creo, durara 4seg y se movera de manera lenta(ease-in-out) de manera indefinida*/
+    animation: floatImg 4s ease-in-out infinite;
+}
+.about_img img:hover{
+    box-shadow: 0 0 2.5rem var(--main-color),
+                0 0 3.5rem var(--main-color),
+                0 0 4.5rem var(--main-color);
+    
+}
+/*===== Animation =====*/
+@keyframes floatImg{/*con @keyframe se permite realizar una secuencia de cambios a los largo del tiempo*/
+    0%{
+        /*En el cero% o la parte de inicio de la animacion, la imagen no hara nada*/
+        transform: translateY(0);
+    }
+    50%{ /*En la mitad subira en el eje y 2.4rem*/
+        transform: translateY(-2.4rem);
+    }
+    100%{/*Cuando llegue al final de la transicion (100%), regresara a su posicion inicial (0%)*/
+        transform: translateY(0);
+    }
+}
+
+/*============== SERVICE SECTION ==============*/
+.services h2{
+    margin-bottom: 2rem;
+}
+.services_content{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+}
+.service_item{
+    flex: 1 1 30rem;
+    background-color: var(--second-bg-color);
+    padding: 6rem 2rem 6rem;
+    border-radius: 2rem;
+    box-shadow: 0 0 .5rem var(--main-color);
+    transition: all .5s ease;
+}
+.service_item:hover{
+    cursor: pointer;
+    box-shadow: 0 0 2rem var(--main-color);
+    transform: scale(1) translateY(-.5rem);
+    outline: 2px solid var(--main-color);
+}
+.service_item i{
+    font-size: 6rem;
+    color: var(--main-color);
+}
+.service_item h3{
+    margin: 1rem 0;
+    font-weight: 700;
+    font-size: 3rem;
+}
+.service_item p{
+    margin: 1rem 0;
+}
